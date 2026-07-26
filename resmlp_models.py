@@ -5,8 +5,8 @@ import torch.nn as nn
 from functools import partial
 
 from timm.models.vision_transformer import Mlp, PatchEmbed , _cfg
-from timm.models.registry import register_model
-from timm.models.layers import trunc_normal_,  DropPath
+from timm.layers import trunc_normal_,  DropPath
+from timm.models import register_model
 
 
 __all__ = [
@@ -44,7 +44,7 @@ class resmlp_models(nn.Module):
 
     def __init__(self, img_size=224, patch_size=16, in_chans=3, num_classes=1000, embed_dim=768, depth=12,drop_rate=0.,
                  Patch_layer=PatchEmbed,act_layer=nn.GELU,
-                drop_path_rate=0.0,init_scale=1e-4):
+                drop_path_rate=0.0,init_scale=1e-4, **kwargs):
         super().__init__()
 
 

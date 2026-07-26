@@ -8,9 +8,8 @@ from typing import Optional
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-from timm.models.efficientnet_blocks import SqueezeExcite
-from timm.models.layers import DropPath, to_2tuple, trunc_normal_
-from timm.models.registry import register_model
+from timm.layers import DropPath, SqueezeExcite, to_2tuple, trunc_normal_
+from timm.models import register_model
 
 __all__ = ['S60', 'S120', 'B60', 'B120', 'L60', 'L120', 'S60_multi']
 
@@ -286,6 +285,7 @@ class PatchConvnet(nn.Module):
         depth_token_only: int = 1,
         mlp_ratio_clstk: float = 3.0,
         multiclass: bool = False,
+        **kwargs,
     ):
         super().__init__()
 

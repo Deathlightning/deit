@@ -6,8 +6,8 @@ import torch.nn as nn
 from functools import partial
 
 from timm.models.vision_transformer import Mlp, PatchEmbed , _cfg
-from timm.models.registry import register_model
-from timm.models.layers import trunc_normal_, DropPath
+from timm.layers import trunc_normal_, DropPath
+from timm.models import register_model
 
 
 __all__ = [
@@ -165,7 +165,8 @@ class cait_models(nn.Module):
                 Attention_block_token_only=Class_Attention,
                 Mlp_block_token_only= Mlp, 
                 depth_token_only=2,
-                mlp_ratio_clstk = 4.0):
+                mlp_ratio_clstk = 4.0,
+                **kwargs):
         super().__init__()
         
 
